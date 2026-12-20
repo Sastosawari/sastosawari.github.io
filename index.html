@@ -16,6 +16,12 @@
 <meta property="og:image" content="https://sastosawari.github.io/logo.png">
 <meta name="twitter:card" content="summary">
 <link rel="icon" href="logo.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sasto Sawari">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,500..800&family=Chakra+Petch:wght@600&family=Hind:wght@400;600;700&display=swap" rel="stylesheet">
@@ -34,7 +40,7 @@
 <header class="bar">
   <div class="bar-in">
     <div class="brand"><img src="logo.png" alt=""><b>Sasto Sawari</b></div>
-    <button class="linkbtn" id="open-sources">Sources and rules</button>
+    <div class="bar-links"><a class="linkbtn" href="about.html">About</a><button class="linkbtn" id="open-sources">Sources</button></div>
   </div>
   <nav class="tabs" aria-label="Sections">
     <a href="#p-city" id="t-city" data-tab="city" aria-current="true">
@@ -219,7 +225,7 @@
       <p>I grew up in Nepal, spent half of my life in Germany, and live in Kathmandu again. I trained as a chemical engineer and founded a research institute here.</p>
       <p>I started Sasto Sawari because riders are often asked for more than the official fare and have no easy way to check. The fares come from official notices, every figure links to its source, and the site says what is official, what is only reported, and what is an estimate.</p>
       <p>It is free and independent. It is not run by a ride app, a bus operator or the government. Mistakes can happen. If you find one, please tell me.</p>
-      <p class="bd-links"><a class="bd-btn" href="https://tally.so/r/BEdoaR">Share a fare or report a mistake</a> <a href="https://www.facebook.com/profile.php?id=61596250064035">Follow on Facebook</a></p>
+      <p class="bd-links"><a class="bd-btn" href="https://tally.so/r/BEdoaR">Share a fare or report a mistake</a> <a href="about.html">Read my story</a> <a href="https://www.facebook.com/profile.php?id=61596250064035">Follow on Facebook</a></p>
     </div>
   </div>
 </section>
@@ -229,6 +235,9 @@
 <footer class="wrap foot">
   <div class="links">
     <a href="https://excited-basket-403.notion.site/Sasto-Sawari-Fare-Watch-418aacdcf9a480f8b45eda52bdd061a4">Fare table</a>
+    <a href="about.html">About</a>
+    <a href="routes/">All long-distance routes</a>
+    <button type="button" class="install-btn" hidden>Install the app</button>
     <a href="https://www.facebook.com/profile.php?id=61596250064035">Facebook</a>
   </div>
   <p class="next"><b>Coming next:</b> a Nepali version, Pathao and inDrive prices, and official fares for more cities as the notices are found.</p>
@@ -279,5 +288,6 @@
 <script src="check.js"></script>
 <script src="apps.js"></script>
 <script src="ui.js"></script>
+<script src="install.js"></script>
 </body>
 </html>

@@ -78,5 +78,7 @@ function tip(){
 }
 document.addEventListener('discchange',function(){search();tip()});
 tip();
+/* ?from=Kathmandu&to=Pokhara, used by the route pages */
+(function(){try{var p=new URLSearchParams(location.search),f=p.get('from'),t=p.get('to');if(f)$('lfrom').value=f.slice(0,60);if(t)$('lto').value=t.slice(0,60)}catch(e){}})();
 src();search();
 })();
