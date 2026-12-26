@@ -23,7 +23,7 @@ function go(){
     });
   }).catch(function(e){
     var m=String(e.message||e);
-    o.innerHTML='<p class="msg">'+(m.indexOf('none:')===0?'We could not find "'+esc(m.slice(5))+'". Try a well-known stop or area name from the suggestions, or choose "Somewhere else in Nepal".':'The free map service did not answer. Please try again in a minute, or use the Overcharged? tab and type the distance yourself.')+'</p>';
+    o.innerHTML='<p class="msg">'+(m.indexOf('none:')===0?'We could not find "'+esc(m.slice(5))+'". Try a well-known stop or area name from the suggestions, or choose "Somewhere else in Nepal".':'The free map service did not answer. Try again, or clear the two places and use "The map is not working? I know the distance".')+'</p>';
   }).then(function(){setBusy(false)});
 }
 

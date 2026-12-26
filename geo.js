@@ -7,6 +7,11 @@ var STOPS={
   pkr:['Lakeside','Damside','Chipledhunga','Prithvi Chowk','Mahendrapul','Bagar','Birauta','Srijana Chowk','Nadipur','Pokhara Airport','Bindyabasini','Zero Kilometre','Fulbari','Hemja','Lekhnath','Phewa','Batulechaur','Rastrabank Chowk','Nayabazar','Kahun','Simpani','Buspark']
 };
 var BOUND={ktm:[85.20,27.80,85.50,27.57],pkr:[83.86,28.34,84.10,28.12]};
+function getJSON(url){
+  var c=window.AbortController?new AbortController():null,t=c&&setTimeout(function(){c.abort()},8000);
+  return fetch(url,c?{signal:c.signal}:{}).then(function(r){if(!r.ok)throw new Error('map');return r.json()})
+    .then(function(j){clearTimeout(t);return j},function(e){clearTimeout(t);throw e});
+}
 function delay(ms){return new Promise(function(r){setTimeout(r,ms)})}
 
 function geocode(q,city){
@@ -14,9 +19,9 @@ function geocode(q,city){
   if(P)return Promise.resolve([{lat:P[0],lon:P[1],name:q.trim()}]);
   var extra=BOUND[city]?'&viewbox='+BOUND[city].join(',')+'&bounded=1':'';
   var suffix=city==='ktm'?', Kathmandu':city==='pkr'?', Pokhara':', Nepal';
-  return fetch(NOM+encodeURIComponent(q+suffix)+extra).then(function(r){if(!r.ok)throw new Error('geo');return r.json()}).then(function(l){
+  return getJSON(NOM+encodeURIComponent(q+suffix)+extra).then(function(l){
     if(!l.length&&BOUND[city]){ // retry without the city word
-      return fetch(NOM+encodeURIComponent(q)+extra).then(function(r){return r.json()});
+      return getJSON(NOM+encodeURIComponent(q)+extra);
     }
     return l;
   }).then(function(l){
@@ -27,7 +32,7 @@ function geocode(q,city){
   });
 }
 function route(a,b){
-  return fetch(OSRM+a.lon+','+a.lat+';'+b.lon+','+b.lat+'?overview=false').then(function(r){if(!r.ok)throw new Error('route');return r.json()}).then(function(j){
+  return getJSON(OSRM+a.lon+','+a.lat+';'+b.lon+','+b.lat+'?overview=false').then(function(j){
     if(!j.routes||!j.routes.length)throw new Error('noroute');return j.routes[0].distance/1000;
   });
 }
